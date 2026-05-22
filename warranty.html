@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <!-- Favicon -->
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-  <link rel="icon"         href="/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="icon"         href="assets/icons/favicon.ico" type="image/x-icon">
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon"              type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon"              type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon"              type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon"              type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="manifest" href="assets/site.webmanifest">
   <meta name="theme-color" content="#ffffff">
 
   <meta charset="UTF-8" />
@@ -19,124 +19,23 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    /* Additional overrides just for this page */
-    .warranty-section {
-      background: #fff;
-      padding: 60px 20px;
-      margin: 40px auto;
-      max-width: 800px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      text-align: left;
-    }
-    .warranty-section h2 {
-      font-size: 32px;
-      margin-bottom: 20px;
-      color: #222;
-      text-align: center;
-    }
-    .warranty-section h3 {
-      font-size: 20px;
-      margin-top: 30px;
-      margin-bottom: 10px;
-      color: #ED1C24; /* Business red */
-    }
-    .warranty-section ul {
-      margin-top: 8px;
-      padding-left: 20px;
-      list-style: none;
-    }
-    .warranty-section li {
-      margin-bottom: 8px;
-      font-size: 16px;
-      color: #333;
-      position: relative;
-      padding-left: 24px;
-    }
-    .warranty-section li::before {
-      content: "✔";
-      position: absolute;
-      left: 0;
-      color: #0AA74E; /* green checkmark */
-      font-weight: bold;
-    }
-    .warranty-section li.warning::before {
-      content: "⚠️";
-      left: 0;
-      color: #ED1C24; /* red warning icon */
-    }
-    /* Adjust “Back to Home” link positioning */
-    .back-link-warranty {
-      text-align: center;
-      margin-top: 30px;
-    }
 
-
-    /* Warranty tables */
-    .warranty-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 20px;
-      font-size: 15px;
-    }
-    .warranty-table thead tr {
-      background-color: #ED1C24;
-      color: #fff;
-    }
-    .warranty-table th {
-      padding: 10px 14px;
-      text-align: left;
-      font-weight: 600;
-    }
-    .warranty-table th:not(:first-child) {
-      text-align: center;
-    }
-    .warranty-table tbody tr:nth-child(odd) {
-      background-color: #f9f9f9;
-    }
-    .warranty-table tbody tr:hover {
-      background-color: #fdecea;
-    }
-    .warranty-table td {
-      padding: 9px 14px;
-      border-bottom: 1px solid #eee;
-      color: #333;
-    }
-    .warranty-table td:not(:first-child) {
-      text-align: center;
-      font-weight: 600;
-      color: #ED1C24;
-    }
-    .warranty-table.three-col td:nth-child(3) {
-      text-align: left;
-      font-weight: normal;
-      color: #555;
-    }
-    .warranty-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-    @media (max-width: 640px) {
-      .warranty-table th,
-      .warranty-table td {
-        padding: 8px 10px;
-        font-size: 13px;
-      }
-      .warranty-table.three-col th,
-      .warranty-table.three-col td {
-        font-size: 12px;
-        padding: 7px 8px;
-      }
-    }
-  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-49P1SQX0LM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-49P1SQX0LM');
+  </script>
 </head>
 <body>
 
   <!-- HEADER & SIDE MENU -->
   <header class="sticky-header">
     <div class="header-container">
-      <div class="menu-button" id="menuButtonWarranty">&#9776;</div>
-      <img src="EXTENDED-MAIN-WHITE.png" alt="Fix It Sukil Logo" class="header-logo" />
+      <div class="menu-button" id="menuButtonWarranty" role="button" aria-label="Open navigation menu" tabindex="0">&#9776;</div>
+      <img src="assets/logos/logo-extended-main-white.png" alt="Fix It Sukil Logo" class="header-logo" />
     </div>
     <nav class="side-menu" id="sideMenuWarranty">
       <div class="close-button" id="closeButtonWarranty">&times;</div>
@@ -155,8 +54,19 @@
     </nav>
   </header>
 
+  <!-- SUB-HERO -->
+  <section class="sub-hero fade-in">
+    <span class="eyebrow">Warranty &amp; Policies</span>
+    <h1>Warranty &amp; Policies</h1>
+    <p class="tagline">Coverage periods, refund terms, data handling, and pickup &amp; delivery rules in one place.</p>
+  </section>
+
+  <div class="page-actions">
+    <a href="index.html" class="back-text">← Back to Home</a>
+  </div>
+
   <!-- WARRANTY & POLICIES CONTENT -->
-  <section class="warranty-section fade-in">
+  <section class="warranty-card fade-in">
     <h2>🔧 Warranty &amp; Policies</h2>
 
     <!-- 1. Repair Warranty -->
@@ -270,21 +180,21 @@
       </li>
     </ul>
 
-    <h3 style="font-size:17px;margin-top:20px;">No-Refund Policy</h3>
+    <h3 class="warranty-subhead" style="font-size:17px;margin-top:20px;">No-Refund Policy</h3>
     <ul>
       <li class="warning"><strong>Service charges (labour) are non-refundable</strong> once the repair has been completed and the device returned to the customer.</li>
       <li class="warning"><strong>Extended warranty add-on fees are non-refundable</strong> once purchased.</li>
       <li class="warning"><strong>Pickup and delivery fees are non-refundable</strong> once the trip has been made. Standard pickup and delivery for repairs is offered as a goodwill gesture at no charge, however a fee applies when the service is used for warranty claim visits.</li>
     </ul>
 
-    <h3 style="font-size:17px;margin-top:20px;">Refund Exception</h3>
+    <h3 class="warranty-subhead" style="font-size:17px;margin-top:20px;">Refund Exception</h3>
     <p>A refund of the original service charge will be considered <strong>only</strong> if all of the following conditions are met:</p>
     <ul>
       <li>The same fault recurs within the active warranty period.</li>
       <li>The customer has submitted a warranty claim and Fix It Sukil has made all reasonable attempts to rectify the fault.</li>
       <li class="warning">All available warranty claim options have been exhausted and the fault remains unresolved.</li>
     </ul>
-    <p style="font-size:14px;color:#555;margin-top:8px;">In such cases, a refund of the service charge only will be issued. Parts costs, pickup/delivery fees, and extended warranty add-on fees remain non-refundable.</p>
+    <p class="policy-foot" style="font-size:14px;color:#555;margin-top:8px;">In such cases, a refund of the service charge only will be issued. Parts costs, pickup/delivery fees, and extended warranty add-on fees remain non-refundable.</p>
 
     <!-- 3. Data Privacy & Liability -->
     <h3>3. Data Privacy &amp; Liability</h3>
@@ -311,6 +221,11 @@
   <!-- FOOTER -->
   <footer class="footer">
     <p>© 2026 Fix It Sukil. All rights reserved.</p>
+        <p class="contact-line">
+          <a href="https://wa.me/60125777436">+60 12-577 7436</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:admin@fixitsukil.com">admin@fixitsukil.com</a>
+        </p>
     <p style="margin-top:8px;font-size:13px;"><a href="privacy.html" style="color:#aaa;text-decoration:none;">Privacy Policy</a></p>
     <div class="visitor-counter">
       <span>👁 Visitors:</span>
@@ -351,5 +266,19 @@
       fadeElements.forEach(el => fadeObserver.observe(el));
     });
   </script>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/60125777436" class="fis-floating-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.73 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zM12.04 20.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.27 8.27 0 0 1-1.27-4.39c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c.01 4.54-3.69 8.25-8.21 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.66 4.22 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.21-.16-.46-.28z"/></svg>
+  </a>
+
+  <!-- Mobile sticky CTA -->
+  <div class="fis-mobile-sticky">
+    <a href="https://wa.me/60125777436" aria-label="Chat on WhatsApp">
+      <span>📲 Chat on WhatsApp</span>
+      <span>Reply &lt; 1 hr</span>
+    </a>
+  </div>
+
 </body>
 </html>

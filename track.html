@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <!-- Favicon -->
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-  <link rel="icon"          href="/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="icon"          href="assets/icons/favicon.ico" type="image/x-icon">
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon"              type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon"              type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon"              type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon"              type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="manifest" href="assets/site.webmanifest">
   <meta name="theme-color" content="#ffffff">
 
   <meta charset="UTF-8" />
@@ -35,8 +35,8 @@
   <!-- ========== STICKY HEADER & SIDE MENU ========== -->
   <header class="sticky-header">
     <div class="header-container">
-      <div class="menu-button" id="menuButtonTrack">&#9776;</div>
-      <img src="EXTENDED-MAIN-WHITE.png" alt="Fix It Sukil Logo" class="header-logo" />
+      <div class="menu-button" id="menuButtonTrack" role="button" aria-label="Open navigation menu" tabindex="0">&#9776;</div>
+      <img src="assets/logos/logo-extended-main-white.png" alt="Fix It Sukil Logo" class="header-logo" />
     </div>
     <nav class="side-menu" id="sideMenuTrack">
       <div class="close-button" id="closeButtonTrack">&times;</div>
@@ -55,50 +55,66 @@
     </nav>
   </header>
 
+  <!-- SUB-HERO -->
+  <section class="sub-hero fade-in">
+    <span class="eyebrow">Track Repair</span>
+    <h1>Check Your Repair Status</h1>
+    <p class="tagline">Enter your Repair ID and the mobile number you used at drop-off.</p>
+  </section>
+
+  <div class="page-actions">
+    <a href="index.html" class="back-text">← Back to Home</a>
+  </div>
+
   <!-- ========== REPAIR STATUS CHECKER ========== -->
-  <section class="booking" id="status" style="padding: 60px 20px; background: #fff;">
-    <h2>Check Your Repair Status</h2>
-    <p>Please enter both your Repair ID and your given Mobile Number / Phone Number</p>
+  <section class="booking" id="status" style="padding: 40px 20px 20px; background: var(--fis-neutral-50);">
+    <div class="track-card fade-in">
+      <form id="statusForm" novalidate>
+        <div class="form-group">
+          <label for="repairId">Repair ID</label>
+          <input id="repairId" name="repairId" type="text"
+            placeholder="e.g. RPS-0001" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Mobile Number / Phone Number</label>
+          <input id="phone" name="phone" type="text"
+            placeholder="e.g. 0123456789" required />
+        </div>
+        <button type="button" id="checkBtn" class="cta-button">Check Status</button>
+      </form>
+      <p class="hint">Tip: your Repair ID looks like <strong>RPS-0001</strong> and was sent to you on WhatsApp at drop-off. Use the same mobile number you provided then.</p>
+    </div>
 
-    <div class="contact-wrapper" style="max-width:400px; margin:0 auto; text-align:left;">
-      <div class="contact-form">
-        <form id="statusForm" novalidate>
-          <div class="form-group">
-            <label for="repairId">Repair ID</label>
-            <input id="repairId" name="repairId" type="text"
-              placeholder="e.g. RPS-0001" required />
-          </div>
-          <div class="form-group">
-            <label for="phone">Mobile Number / Phone Number</label>
-            <input id="phone" name="phone" type="text"
-              placeholder="e.g. 0123456789" required />
-          </div>
-          <button type="button" id="checkBtn" class="cta-button">Check Status</button>
-        </form>
-
-        <div id="result" style="display:none; margin-top:20px;">
-          <p id="error" class="error"></p>
-          <div id="details" style="display:none;">
-            <div class="field"><strong>Repair ID:</strong>   <span id="rID"></span></div>
-            <div class="field"><strong>Name:</strong>        <span id="rName"></span></div>
-            <div class="field"><strong>Device:</strong>      <span id="rDevice"></span></div>
-            <div class="field"><strong>Status:</strong>      <span id="rStatus"></span></div>
-            <div class="field"><strong>Remarks:</strong>     <span id="rRemarks"></span></div>
-            <div class="field"><strong>Last Updated:</strong> <span id="rUpdated"></span></div>
-          </div>
+    <div class="track-result-card" id="resultWrap" style="display:none;">
+      <div id="result" style="display:none;">
+        <p id="error" class="error"></p>
+        <div id="details" style="display:none;">
+          <div class="field"><strong>Repair ID</strong>   <span id="rID"></span></div>
+          <div class="field"><strong>Name</strong>        <span id="rName"></span></div>
+          <div class="field"><strong>Device</strong>      <span id="rDevice"></span></div>
+          <div class="field status-field"><strong>Status</strong> <span id="rStatus"></span></div>
+          <div class="field"><strong>Remarks</strong>     <span id="rRemarks"></span></div>
+          <div class="field"><strong>Last Updated</strong> <span id="rUpdated"></span></div>
         </div>
       </div>
     </div>
+
+    <p class="track-result-note" id="trackHelpNote" style="display:none;">Have a question about your repair? <a href="https://wa.me/60125777436" target="_blank" rel="noopener">Chat with us on WhatsApp →</a></p>
   </section>
 
   <!-- ========== BACK TO HOME BUTTON ========== -->
-  <div class="back-link" style="text-align:center; margin:30px 0;">
+  <div class="back-link" style="text-align:center; margin:0 0 30px;">
     <a href="index.html" class="cta-button">← Back to Home</a>
   </div>
 
   <!-- ========== FOOTER ========== -->
   <footer class="footer fade-in" style="text-align:center; padding:20px 0;">
     <p>© 2026 Fix It Sukil. All rights reserved.</p>
+        <p class="contact-line">
+          <a href="https://wa.me/60125777436">+60 12-577 7436</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:admin@fixitsukil.com">admin@fixitsukil.com</a>
+        </p>
     <p style="margin-top:8px;font-size:13px;"><a href="privacy.html" style="color:#aaa;text-decoration:none;">Privacy Policy</a></p>
     <div class="visitor-counter">
       <span>👁 Visitors:</span>
@@ -134,50 +150,104 @@
       // Repair status checker
       const API_URL = 'https://script.google.com/macros/s/AKfycbwX20jejdDkvOSr1X74IpJ329hHDDdeaR8MAPUw8BonmFc7VDx-CVMSCzT31eQ83sHcfw/exec';
       const btn     = document.getElementById('checkBtn');
+
+      // Helper: turn a status string into a CSS modifier class.
+      // Purely visual — the underlying status text is untouched.
+      function statusBadgeClass(status) {
+        const s = (status || '').toLowerCase();
+        if (/cancel/.test(s))                            return 'is-cancelled';
+        if (/hold|pending payment/.test(s))              return 'is-on-hold';
+        if (/complet|delivered|collected|closed/.test(s)) return 'is-completed';
+        if (/ready|pickup|collection|done/.test(s))      return 'is-ready';
+        if (/wait|await|part/.test(s))                   return 'is-waiting';
+        if (/repair|fixing|in progress|working/.test(s)) return 'is-in-repair';
+        if (/diagnos/.test(s))                           return 'is-diagnosing';
+        if (/receiv|booked|new/.test(s))                 return 'is-received';
+        return '';
+      }
+
       btn.addEventListener('click', async () => {
         const id    = document.getElementById('repairId').value.trim();
         const phone = document.getElementById('phone').value.trim();
         const error = document.getElementById('error');
         const result= document.getElementById('result');
         const det   = document.getElementById('details');
+        const wrap  = document.getElementById('resultWrap');
+        const note  = document.getElementById('trackHelpNote');
 
         // reset
         result.style.display = 'none';
+        if (wrap) wrap.style.display = 'none';
+        if (note) note.style.display = 'none';
         error.textContent    = '';
 
         if (!id || !phone) {
           error.textContent    = 'Both Repair ID and phone number are required.';
           result.style.display = 'block';
+          if (wrap) wrap.style.display = 'block';
           det.style.display    = 'none';
           return;
         }
+
+        // Loading state on the button
+        btn.disabled = true;
+        const btnOriginal = btn.textContent;
+        btn.textContent = 'Checking…';
 
         try {
           const res  = await fetch(`${API_URL}?id=${encodeURIComponent(id)}&phone=${encodeURIComponent(phone)}`);
           const data = await res.json();
           result.style.display = 'block';
+          if (wrap) wrap.style.display = 'block';
 
           if (!data.success) {
             error.textContent    = data.message;
             det.style.display    = 'none';
           } else {
             error.textContent    = '';
-            det.style.display    = 'block';
+            det.style.display    = 'grid';
             document.getElementById('rID').textContent      = data.repairID;
             document.getElementById('rName').textContent    = data.name;
             document.getElementById('rDevice').textContent  = data.device;
-            document.getElementById('rStatus').textContent  = data.status;
+
+            // Render status as a coloured badge (visual only — text content unchanged)
+            const statusEl = document.getElementById('rStatus');
+            statusEl.innerHTML = '';
+            const badge = document.createElement('span');
+            badge.className = 'status-badge ' + statusBadgeClass(data.status);
+            badge.textContent = data.status || '—';
+            statusEl.appendChild(badge);
+
             document.getElementById('rRemarks').textContent = data.remarks;
             document.getElementById('rUpdated').textContent = data.lastUpdated;
+            if (note) note.style.display = 'block';
           }
         } catch (e) {
           result.style.display = 'block';
+          if (wrap) wrap.style.display = 'block';
           error.textContent    = 'Network error. Please try again later.';
           console.error(e);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = btnOriginal;
         }
       });
     });
   </script>
+
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/60125777436" class="fis-floating-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.73 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zM12.04 20.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.27 8.27 0 0 1-1.27-4.39c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c.01 4.54-3.69 8.25-8.21 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.66 4.22 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.21-.16-.46-.28z"/></svg>
+  </a>
+
+  <!-- Mobile sticky CTA -->
+  <div class="fis-mobile-sticky">
+    <a href="https://wa.me/60125777436" aria-label="Chat on WhatsApp">
+      <span>📲 Chat on WhatsApp</span>
+      <span>Reply &lt; 1 hr</span>
+    </a>
+  </div>
 
 </body>
 </html>

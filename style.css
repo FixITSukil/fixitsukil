@@ -1,44 +1,98 @@
-/* ------------------------------------------------------------
-  style.css
-  Shared CSS for Fix It Sukil (header, side‐menu, fade‐in, pricing tables, FAQ accordion, etc.)
--------------------------------------------------------------- */
+/* ============================================================
+   Fix It Sukil — Live site stylesheet
+   Tokenised against /colors_and_type.css. Every value is either
+   a token (--fis-*) or matches the original site exactly.
+   ------------------------------------------------------------
+   Preserves every existing class so legacy HTML keeps working:
+   .sticky-header, .header-container, .header-logo, .menu-button,
+   .side-menu, .close-button, .fade-in, .cta-button, .hero,
+   .about, .booking, .form-container, .reviews, .footer,
+   .visitor-counter, .pricing-section, .pricing-card-container,
+   .pricing-table, .pricing-subheading, .back-link, .faq-section,
+   .accordion, .accordion-item, .accordion-header, .accordion-content,
+   .main-content, .contact-wrapper, .contact-form, .contact-info,
+   .field, .error.
+   ============================================================ */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ---------- DESIGN TOKENS (mirrored from /colors_and_type.css) ----- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  /* brand */
+  --fis-red:           #ED1C24;
+  --fis-red-hover:     #B1000F;
+  --fis-red-tint:      #FDECEA;
+  --fis-red-soft:      #FFF3F4;
+  --fis-black:         #000000;
+  --fis-ink:           #111111;
+  --fis-charcoal:      #222222;
+
+  /* neutrals */
+  --fis-neutral-900:   #222222;
+  --fis-neutral-800:   #333333;
+  --fis-neutral-700:   #444444;
+  --fis-neutral-600:   #555555;
+  --fis-neutral-500:   #888888;
+  --fis-neutral-400:   #AAAAAA;
+  --fis-neutral-300:   #CCCCCC;
+  --fis-neutral-200:   #DDDDDD;
+  --fis-neutral-150:   #EFEFEF;
+  --fis-neutral-100:   #F2F2F2;
+  --fis-neutral-75:    #F5F5F5;
+  --fis-neutral-50:    #F7F7F7;
+  --fis-paper:         #FFFFFF;
+
+  /* semantic */
+  --fis-success:       #28A745;
+  --fis-warning:       #E0A800;
+  --fis-warning-soft:  #FFF3CD;
+  --fis-warning-ink:   #7A5700;
+
+  /* type */
+  --fis-font-sans:     'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* radii */
+  --fis-radius-md:     6px;
+  --fis-radius-lg:     8px;
+  --fis-radius-pill:   999px;
+
+  /* shadows */
+  --fis-shadow-card:        0 4px 12px rgba(0, 0, 0, 0.05);
+  --fis-shadow-card-strong: 0 4px 12px rgba(0, 0, 0, 0.07);
+  --fis-shadow-pop:         0 8px 24px rgba(0, 0, 0, 0.12);
+  --fis-shadow-cta:         0 6px 16px rgba(237, 28, 36, 0.28);
 }
+
+/* ---------- RESET ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #f5f5f5;
-  color: #333;
+  font-family: var(--fis-font-sans);
+  background-color: var(--fis-neutral-75);
+  color: var(--fis-neutral-800);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* --------------------------
+/* ============================================================
    STICKY HEADER + SIDE MENU
-   -------------------------- */
+   ============================================================ */
 .sticky-header {
   position: sticky;
   top: 0;
-  background-color: #000;
+  background-color: var(--fis-black);
   z-index: 999;
   padding: 10px 0;
 }
-
 .header-container {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
 }
-
 .header-logo {
-  height: 80px; /* Slightly larger logo */
+  height: 80px;
 }
-
-/* Hamburger menu button */
 .menu-button {
   position: absolute;
   left: 20px;
@@ -48,29 +102,21 @@ body {
   user-select: none;
   transition: color 0.2s;
 }
-.menu-button:hover {
-  color: #ED1C24;
-}
+.menu-button:hover,
+.menu-button:focus-visible { color: var(--fis-red); }
 
-/* Side-panel (hidden off-screen by default) */
 .side-menu {
   position: fixed;
   top: 0;
-  left: -260px; /* Off-screen */
+  left: -260px;
   width: 240px;
   height: 100%;
-  background-color: #222;
+  background-color: var(--fis-charcoal);
   z-index: 1000;
   transition: left 0.3s ease;
-  padding-top: 80px; /* So content sits below header */
+  padding-top: 80px;
 }
-
-/* Slide in when “active” */
-.side-menu.active {
-  left: 0;
-}
-
-/* Close‐icon inside side-menu */
+.side-menu.active { left: 0; }
 .close-button {
   position: absolute;
   top: 15px;
@@ -80,20 +126,10 @@ body {
   cursor: pointer;
   user-select: none;
 }
-.close-button:hover {
-  color: #ED1C24;
-}
+.close-button:hover { color: var(--fis-red); }
 
-.side-menu ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.side-menu li {
-  border-bottom: 1px solid #333;
-}
-
+.side-menu ul { list-style: none; padding: 0; margin: 0; }
+.side-menu li { border-bottom: 1px solid var(--fis-neutral-800); }
 .side-menu a {
   display: block;
   color: #fff;
@@ -102,303 +138,306 @@ body {
   font-size: 16px;
   transition: background 0.2s;
 }
+.side-menu a:hover { background-color: var(--fis-neutral-800); }
 
-.side-menu a:hover {
-  background-color: #333;
+/* Scrim under the side menu (when active) */
+.side-menu-scrim {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.side-menu-scrim.active {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-/* --------------------------
-   FADE‐IN ON SCROLL (all pages)
-   -------------------------- */
+/* ============================================================
+   FADE-IN ON SCROLL
+   ============================================================ */
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
-
 .fade-in.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* --------------------------
+/* ============================================================
    GLOBAL CTA BUTTONS
-   -------------------------- */
+   ============================================================ */
 .cta-button {
-  background: #ED1C24;
+  background: var(--fis-red);
   color: #fff;
   text-decoration: none;
   padding: 14px 28px;
   font-weight: bold;
-  border-radius: 6px;
+  border-radius: var(--fis-radius-md);
   display: inline-block;
   transition: background 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+}
+.cta-button:hover { background: var(--fis-red-hover); }
+
+.cta-button.ghost {
+  background: transparent;
+  color: var(--fis-red);
+  border: 1px solid var(--fis-red);
+}
+.cta-button.ghost:hover {
+  background: var(--fis-red-tint);
+  color: var(--fis-red-hover);
+}
+.cta-button.ghost-dark {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.cta-button.ghost-dark:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: #fff;
 }
 
-.cta-button:hover {
-  background: #b1000f;
-}
-
-/* --------------------------
-   HERO SECTION (index.html)
-   -------------------------- */
+/* ============================================================
+   HERO (index.html)
+   ============================================================ */
 .hero {
-  background: #111;
+  background: var(--fis-ink);
   color: #fff;
   padding: 80px 20px;
   text-align: center;
 }
-
 .hero h1 {
-  font-size: 48px;
+  font-size: clamp(36px, 5vw, 48px);
   margin-bottom: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
-
 .hero .tagline {
   font-size: 18px;
   margin-bottom: 25px;
+  opacity: 0.9;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
 }
-
 .hero-ctas {
   display: flex;
   justify-content: center;
   gap: 15px;
+  flex-wrap: wrap;
 }
 
-/* --------------------------
-   ABOUT SECTION (index.html)
-   -------------------------- */
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
 .about {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 40px;
   padding: 60px 20px;
-  background: #fff;
+  background: var(--fis-paper);
 }
+.about-image img { max-width: 300px; }
+.about-text { max-width: 600px; text-align: left; }
+.about-text h2 { font-size: 32px; margin-bottom: 15px; }
+.about-text p { font-size: 16px; }
 
-.about-image img {
-  max-width: 300px;
-}
-
-.about-text {
-  max-width: 600px;
-  text-align: left;
-}
-
-.about-text h2 {
-  font-size: 32px;
-  margin-bottom: 15px;
-}
-
-.about-text p {
-  font-size: 16px;
-}
-
-/* --------------------------
+/* ============================================================
    BOOKING SECTION (index.html)
-   -------------------------- */
+   ============================================================ */
 .booking {
-  background: #fff;
+  background: var(--fis-paper);
   padding: 60px 20px;
   text-align: center;
 }
-
 .booking h2 {
-  font-size: 32px;
+  font-size: clamp(26px, 3vw, 32px);
   margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--fis-neutral-900);
 }
-
 .booking p {
   font-size: 16px;
   margin-bottom: 25px;
+  color: var(--fis-neutral-600);
 }
-
-.form-container {
-  max-width: 500px;
-  margin: 0 auto;
-}
+.form-container { max-width: 500px; margin: 0 auto; }
 
 form input,
 form textarea {
   width: 100%;
   padding: 12px;
   margin-bottom: 15px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+  border-radius: var(--fis-radius-md);
+  border: 1px solid var(--fis-neutral-300);
   font-size: 16px;
+  font-family: inherit;
+  color: var(--fis-neutral-800);
+  background: var(--fis-paper);
 }
-
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--fis-red);
+  box-shadow: 0 0 0 3px rgba(237,28,36,0.12);
+}
 form button {
-  background: #ED1C24;
-  color: white;
+  background: var(--fis-red);
+  color: #fff;
   padding: 14px;
   border: none;
   font-size: 16px;
-  border-radius: 6px;
+  border-radius: var(--fis-radius-md);
   cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: background 0.3s ease;
 }
+form button:hover { background: var(--fis-red-hover); }
+form button:disabled { background: var(--fis-neutral-300); cursor: not-allowed; }
 
-form button:hover {
-  background: #b1000f;
-}
-
-#form-response {
+#form-response,
+#contact-response {
   font-size: 14px;
   margin-top: 10px;
 }
 
-/* --------------------------
-   GOOGLE REVIEWS SECTION (index.html)
-   -------------------------- */
+/* ============================================================
+   GOOGLE REVIEWS (index.html)
+   ============================================================ */
 .reviews {
   padding: 60px 20px;
-  background: #f0f0f0;
+  background: var(--fis-neutral-150);
   text-align: center;
 }
-
 .reviews h2 {
   font-size: 28px;
   margin-bottom: 10px;
+  color: var(--fis-neutral-900);
+  font-weight: 600;
 }
-
 .reviews p {
   font-size: 16px;
   max-width: 700px;
-  margin: auto;
-  margin-bottom: 30px;
+  margin: 0 auto 30px;
 }
 
-/* --------------------------
-   FOOTER (all pages)
-   -------------------------- */
+/* ============================================================
+   FOOTER
+   ============================================================ */
 .footer {
-  background: #000;
+  background: var(--fis-black);
   color: #fff;
   text-align: center;
-  padding: 20px;
+  padding: 24px 20px;
 }
-
+.footer p { margin: 0; }
+.footer p + p { margin-top: 8px; }
+.footer .contact-line {
+  font-size: 13px;
+  color: var(--fis-neutral-400);
+}
+.footer .contact-line a {
+  color: var(--fis-neutral-400);
+  text-decoration: none;
+}
+.footer .contact-line a:hover { color: #fff; }
 .visitor-counter {
   margin-top: 10px;
+  font-size: 13px;
+  color: var(--fis-neutral-400);
 }
 
-/* --------------------------
+/* ============================================================
    PRICING SECTION (pricing.html)
-   -------------------------- */
+   ============================================================ */
 .pricing-section {
-  background: #f9f9f9;
+  background: var(--fis-neutral-50);
   padding: 60px 20px;
   text-align: center;
 }
-
 .pricing-section h2 {
-  font-size: 32px;
-  margin-bottom: 40px;
-  color: #222;
+  font-size: clamp(26px, 3vw, 32px);
+  margin-bottom: 16px;
+  color: var(--fis-neutral-900);
+  font-weight: 600;
 }
 
-/* Each “card” around a table */
 .pricing-card-container {
-  background: #fff;
+  background: var(--fis-paper);
   margin: 20px auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card);
   max-width: 800px;
   overflow: hidden;
 }
 
-/* Table styling */
 .pricing-table {
   width: 100%;
   border-collapse: collapse;
 }
-
-.pricing-table thead {
-  background-color: #ED1C24;
-}
-
+.pricing-table thead { background-color: var(--fis-red); }
 .pricing-table th,
 .pricing-table td {
   padding: 16px;
   text-align: left;
   font-size: 16px;
 }
-
-.pricing-table th {
-  color: #fff;
-  font-weight: 600;
-}
-
-.pricing-table tbody tr:nth-child(even) {
-  background-color: #f2f2f2;
-}
-
-.pricing-table tbody tr:hover {
-  background-color: #fdecea; /* very light red on hover */
-}
-
+.pricing-table th { color: #fff; font-weight: 600; }
+.pricing-table tbody tr:nth-child(even) { background-color: var(--fis-neutral-100); }
+.pricing-table tbody tr:hover { background-color: var(--fis-red-tint); }
 .pricing-table td:nth-child(2) {
   font-weight: bold;
-  color: #ED1C24;
+  color: var(--fis-red);
 }
 
-/* Optional: If you want the category headings to stand out */
 .pricing-subheading {
-  margin-top: 40px;
-  margin-bottom: 10px;
-  font-size: 24px;
-  color: #222;
+  margin-top: 0;
+  padding: 20px 20px 4px;
+  font-size: 22px;
+  color: var(--fis-neutral-900);
+  font-weight: 600;
+  text-align: left;
 }
 
-/* “Back to Home” link below the tables adjusted to red */
-.back-link {
-  margin: 30px 0;
-}
+.back-link { margin: 30px 0; }
+.back-link .cta-button { background: var(--fis-red); }
+.back-link .cta-button:hover { background: var(--fis-red-hover); }
 
-.back-link .cta-button {
-  background: #ED1C24; /* changed to business red */
-}
-
-.back-link .cta-button:hover {
-  background: #b1000f;
-}
-
-/* --------------------------
-   ACCORDION (FAQ Page)
-   -------------------------- */
+/* ============================================================
+   ACCORDION (FAQ)
+   ============================================================ */
 .faq-section {
-  background: #fff;
+  background: var(--fis-paper);
   padding: 60px 20px;
   max-width: 800px;
   margin: 40px auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card);
 }
-
 .faq-section h2 {
   text-align: center;
-  font-size: 32px;
+  font-size: clamp(26px, 3vw, 32px);
   margin-bottom: 30px;
-  color: #222;
+  color: var(--fis-neutral-900);
+  font-weight: 600;
 }
-
-.accordion {
-  width: 100%;
-}
-
-.accordion-item {
-  border-top: 1px solid #ddd;
-}
-
-.accordion-item:first-child {
-  border-top: none;
-}
-
-/* The clickable question */
+.accordion { width: 100%; }
+.accordion-item { border-top: 1px solid var(--fis-neutral-200); }
+.accordion-item:first-child { border-top: none; }
 .accordion-header {
-  background: #f7f7f7;
-  color: #222;
+  background: var(--fis-neutral-50);
+  color: var(--fis-neutral-900);
   cursor: pointer;
   padding: 16px 20px;
   font-size: 18px;
@@ -408,62 +447,1224 @@ form button:hover {
   text-align: left;
   outline: none;
   transition: background 0.2s;
+  font-family: inherit;
 }
-
-.accordion-header:hover {
-  background: #efefef;
-}
-
-/* The hidden answer section */
+.accordion-header:hover { background: var(--fis-neutral-150); }
 .accordion-content {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.3s ease;
-  background: #fff;
+  background: var(--fis-paper);
   padding: 0 20px;
 }
-
 .accordion-content p {
   padding: 12px 0;
   font-size: 15px;
-  color: #444;
+  color: var(--fis-neutral-700);
+}
+.accordion-content p strong { color: var(--fis-red); }
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-wrapper {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+.contact-form,
+.contact-info {
+  background: var(--fis-paper);
+  padding: 24px;
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card);
+}
+.contact-info h3 {
+  font-size: 18px;
+  color: var(--fis-red);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.contact-info p {
+  font-size: 15px;
+  color: var(--fis-neutral-800);
+  margin-bottom: 6px;
 }
 
-.accordion-content p strong {
-  color: #ED1C24; /* Emphasize turnaround times in brand color */
+/* ============================================================
+   TRACK REPAIR
+   ============================================================ */
+.field {
+  font-size: 14px;
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 4px 12px;
+}
+.field strong { color: var(--fis-neutral-600); font-weight: 600; }
+.field span   { color: var(--fis-neutral-900); }
+.error {
+  color: var(--fis-red);
+  font-weight: 600;
+  font-size: 14px;
+}
+.form-group { margin-bottom: 12px; }
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fis-neutral-500);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
 }
 
-/* Scrollbar for very long answers (if needed) */
-.accordion-content::-webkit-scrollbar {
-  width: 6px;
+/* ============================================================
+   FLOATING WHATSAPP BUTTON (every page)
+   ============================================================ */
+.fis-floating-wa {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: #25D366;
+  box-shadow: 0 8px 20px rgba(37,211,102,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 990;
+  transition: transform 0.2s ease;
 }
-.accordion-content::-webkit-scrollbar-thumb {
-  background-color: rgba(0,0,0,0.2);
-  border-radius: 3px;
+.fis-floating-wa:hover { transform: scale(1.05); }
+.fis-floating-wa svg { width: 32px; height: 32px; fill: #fff; }
+
+/* ============================================================
+   MOBILE STICKY CTA (≤ 640 px)
+   ============================================================ */
+.fis-mobile-sticky {
+  display: none;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 989;
+}
+.fis-mobile-sticky a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--fis-red);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: var(--fis-shadow-cta);
+  font-family: inherit;
+}
+.fis-mobile-sticky a span:last-child {
+  background: rgba(255,255,255,0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
 }
 
-/* --------------------------
-   RESPONSIVE
-   -------------------------- */
+/* ============================================================
+   TRUST COMMITMENTS GRID (home page)
+   ============================================================ */
+.trust-section {
+  background: var(--fis-paper);
+  padding: 60px 20px;
+}
+.trust-section h2 {
+  text-align: center;
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 600;
+  color: var(--fis-neutral-900);
+  margin-bottom: 8px;
+}
+.trust-section .lede {
+  text-align: center;
+  font-size: 15px;
+  color: var(--fis-neutral-600);
+  max-width: 640px;
+  margin: 0 auto 30px;
+}
+.trust-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.trust-item {
+  background: var(--fis-paper);
+  border: 1px solid var(--fis-neutral-200);
+  border-radius: var(--fis-radius-lg);
+  padding: 18px 20px;
+}
+.trust-item .glyph {
+  font-size: 24px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.trust-item h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fis-neutral-900);
+}
+.trust-item p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--fis-neutral-600);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   SERVICES HIGHLIGHTS GRID (home page)
+   ============================================================ */
+.services-section {
+  background: var(--fis-neutral-50);
+  padding: 60px 20px;
+}
+.services-section h2 {
+  text-align: center;
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 600;
+  color: var(--fis-neutral-900);
+  margin-bottom: 8px;
+}
+.services-section .lede {
+  text-align: center;
+  font-size: 15px;
+  color: var(--fis-neutral-600);
+  max-width: 640px;
+  margin: 0 auto 30px;
+}
+.services-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.service-card {
+  background: var(--fis-paper);
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.service-card:hover {
+  box-shadow: var(--fis-shadow-pop);
+  transform: translateY(-2px);
+}
+.service-card .tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: var(--fis-radius-pill);
+  background: var(--fis-red-tint);
+  color: var(--fis-red-hover);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.service-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fis-red);
+}
+.service-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--fis-neutral-600);
+  line-height: 1.5;
+  flex: 1;
+}
+.service-card .cta-link {
+  align-self: flex-start;
+  color: var(--fis-red);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  padding-top: 4px;
+}
+.service-card .cta-link:hover {
+  color: var(--fis-red-hover);
+}
+
+@media (max-width: 640px) {
+  .trust-section,
+  .services-section { padding: 40px 16px; }
+}
 @media (max-width: 768px) {
-  .about {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .header-logo {
-    height: 60px; /* Slightly reduce on small screens */
-  }
-
-  .menu-button {
-    left: 10px; /* Adjust positioning */
-  }
+  .about { flex-direction: column; text-align: center; }
+  .header-logo { height: 60px; }
+  .menu-button { left: 10px; }
 }
 
 @media (max-width: 640px) {
   .pricing-table th,
-  .pricing-table td {
-    padding: 12px 8px;
-    font-size: 14px;
+  .pricing-table td { padding: 12px 8px; font-size: 14px; }
+
+  .fis-mobile-sticky { display: block; }
+  /* Avoid floating WhatsApp overlap on mobile when sticky bar is present */
+  .fis-floating-wa { bottom: 80px; }
+  /* Add space at the bottom of the page so the sticky bar doesn't cover the footer */
+  body { padding-bottom: 80px; }
+}
+
+/* ============================================================
+   PR 3 — INNER-PAGE POLISH COMPONENTS
+   Compact "sub-hero" + about card + review cards + accordion
+   chevron + contact panel polish + blog redirect card.
+   Visual only — no content changes.
+   ============================================================ */
+
+/* Sub-hero — short dark banner used at the top of inner pages */
+.sub-hero {
+  background: var(--fis-ink);
+  color: #fff;
+  padding: 56px 20px 64px;
+  text-align: center;
+}
+.sub-hero h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  color: #fff;
+}
+.sub-hero .tagline {
+  font-size: 16px;
+  opacity: 0.8;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.sub-hero .eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fis-red);
+  background: rgba(237, 28, 36, 0.12);
+  border: 1px solid rgba(237, 28, 36, 0.4);
+  padding: 4px 12px;
+  border-radius: var(--fis-radius-pill);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+/* Slim return-link strip below the sub-hero */
+.page-actions {
+  background: var(--fis-neutral-50);
+  border-bottom: 1px solid var(--fis-neutral-200);
+  padding: 14px 20px;
+}
+.page-actions .back-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fis-neutral-700);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.page-actions .back-text:hover { color: var(--fis-red); }
+
+/* About page — clean card layout */
+.about-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 1.7fr;
+  background: var(--fis-paper);
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card-strong);
+  max-width: 1000px;
+  margin: -32px auto 60px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.about-card__media {
+  background: var(--fis-neutral-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  border-right: 1px solid var(--fis-neutral-150);
+}
+.about-card__media img { max-width: 100%; height: auto; }
+.about-card__body { padding: 40px 36px; }
+.about-card__body h2 {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+  color: var(--fis-neutral-900);
+  margin-bottom: 8px;
+}
+.about-card__body h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fis-red);
+  margin: 26px 0 8px;
+  letter-spacing: -0.005em;
+}
+.about-card__body h3:first-of-type { margin-top: 14px; }
+.about-card__body p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fis-neutral-700);
+  margin-bottom: 12px;
+}
+.about-card__body ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 16px;
+}
+.about-card__body ul li {
+  display: flex;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 15px;
+  color: var(--fis-neutral-800);
+  align-items: flex-start;
+}
+.about-card__body ul li::before {
+  content: "✓";
+  color: var(--fis-success);
+  font-weight: 700;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+.about-card__meta {
+  background: var(--fis-neutral-50);
+  border: 1px solid var(--fis-neutral-150);
+  border-radius: var(--fis-radius-md);
+  padding: 14px 16px;
+  margin: 16px 0 4px;
+  font-size: 13.5px;
+  color: var(--fis-neutral-700);
+  line-height: 1.7;
+}
+.about-card__meta strong { color: var(--fis-neutral-900); }
+.about-card__cta { margin-top: 28px; text-align: left; }
+@media (max-width: 768px) {
+  .about-card {
+    grid-template-columns: 1fr;
+    margin: -16px 16px 40px;
+  }
+  .about-card__media { border-right: none; border-bottom: 1px solid var(--fis-neutral-150); padding: 28px; }
+  .about-card__body { padding: 28px 22px; }
+}
+
+/* Testimonials — review card grid */
+.review-section {
+  background: var(--fis-paper);
+  padding: 40px 20px 60px;
+}
+.review-section .review-intro {
+  text-align: center;
+  font-size: 15px;
+  color: var(--fis-neutral-600);
+  max-width: 620px;
+  margin: 0 auto 8px;
+}
+.review-grid {
+  max-width: 1000px;
+  margin: 32px auto 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  text-align: left;
+}
+.review-card {
+  background: var(--fis-paper);
+  border: 1px solid var(--fis-neutral-200);
+  border-radius: var(--fis-radius-lg);
+  padding: 24px 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.review-card:hover {
+  box-shadow: var(--fis-shadow-card);
+  transform: translateY(-1px);
+}
+.review-card .stars {
+  color: #F5A623;
+  font-size: 15px;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+.review-card blockquote {
+  margin: 0;
+  border: none;
+  padding: 0;
+  font-size: 15px;
+  color: var(--fis-neutral-800);
+  line-height: 1.6;
+  quotes: "“" "”";
+}
+.review-card blockquote::before {
+  content: open-quote;
+  color: var(--fis-red);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 0;
+  vertical-align: -6px;
+  margin-right: 2px;
+}
+.review-card cite {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--fis-neutral-500);
+  font-style: normal;
+  font-weight: 600;
+}
+.review-elf-wrap {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--fis-neutral-200);
+}
+.review-elf-wrap .review-elf-label {
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fis-neutral-500);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+/* FAQ accordion — open/close chevron + open state */
+.accordion-header {
+  position: relative;
+  padding-right: 52px;
+  display: flex;
+  align-items: center;
+}
+.accordion-header::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: var(--fis-red);
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+.accordion-header.open {
+  background: var(--fis-red-soft);
+  color: var(--fis-red-hover);
+}
+.accordion-header.open::after {
+  content: "−";
+}
+
+/* Contact page polish */
+.contact-section {
+  background: var(--fis-neutral-50);
+  padding: 36px 20px 80px;
+}
+.contact-section > h2,
+.contact-section > p {
+  text-align: center;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.contact-section > h2 {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+  color: var(--fis-neutral-900);
+  margin-bottom: 8px;
+}
+.contact-section > p {
+  font-size: 15px;
+  color: var(--fis-neutral-600);
+  margin-bottom: 28px;
+}
+.contact-form h3,
+.contact-info h3 {
+  font-size: 17px;
+  color: var(--fis-red);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.contact-info iframe {
+  width: 100%;
+  border: 0;
+  border-radius: var(--fis-radius-md);
+  margin-top: 8px;
+}
+.contact-info .location {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--fis-neutral-150);
+}
+.contact-info .location:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+.contact-info .location h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--fis-neutral-900);
+  margin-bottom: 4px;
+}
+.contact-info .quick-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  font-size: 14.5px;
+  margin-bottom: 4px;
+}
+.contact-info .quick-row strong { color: var(--fis-neutral-700); font-weight: 600; }
+.contact-info .quick-row a { color: var(--fis-red); text-decoration: none; font-weight: 600; }
+.contact-info .quick-row a:hover { color: var(--fis-red-hover); }
+
+/* Blog page redirect card */
+.blog-card {
+  background: var(--fis-paper);
+  max-width: 640px;
+  margin: -32px auto 60px;
+  padding: 48px 36px;
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card-strong);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.blog-card .glyph {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.blog-card h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  color: var(--fis-neutral-900);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.blog-card p {
+  font-size: 15px;
+  color: var(--fis-neutral-600);
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.blog-card .blog-cta { margin-top: 26px; }
+.blog-card .external-note {
+  font-size: 12px;
+  color: var(--fis-neutral-500);
+  margin-top: 16px;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 640px) {
+  .blog-card { margin: -16px 16px 40px; padding: 36px 22px; }
+  .about-card { margin: -16px 16px 40px; }
+  .sub-hero { padding: 48px 20px 56px; }
+}
+
+/* ============================================================
+   PR 4 — PRICING PAGE: GROUP A / GROUP B SCAFFOLDING
+   Visual restyle of confirmed pricing + clearly distinct
+   "Quote required" Group B cards. No new RM values.
+   ============================================================ */
+
+/* Outer container that wraps the pricing groups, lets the sub-hero
+   show through and gives a comfortable column width. */
+.pricing-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Notice band — neutral, sits above Group A */
+.pricing-notice {
+  background: var(--fis-warning-soft);
+  border-left: 4px solid var(--fis-warning);
+  border-radius: var(--fis-radius-md);
+  padding: 14px 18px;
+  margin: 0 auto 28px;
+  font-size: 14px;
+  color: var(--fis-warning-ink);
+  max-width: 920px;
+}
+.pricing-notice strong { display: block; margin-bottom: 4px; }
+.pricing-meta {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--fis-neutral-500);
+  margin: -8px 0 22px;
+  letter-spacing: 0.02em;
+}
+
+/* Group header — one for each of A and B */
+.pricing-group {
+  margin: 36px auto 24px;
+  max-width: 920px;
+  text-align: left;
+}
+.pricing-group__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--fis-paper);
+  border: 1px solid var(--fis-neutral-200);
+  color: var(--fis-neutral-700);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 5px 12px;
+  border-radius: var(--fis-radius-pill);
+  margin-bottom: 14px;
+}
+.pricing-group--confirmed .pricing-group__label {
+  border-color: rgba(40, 167, 69, 0.4);
+  color: var(--fis-success);
+  background: rgba(40, 167, 69, 0.08);
+}
+.pricing-group--quote .pricing-group__label {
+  border-color: rgba(237, 28, 36, 0.35);
+  color: var(--fis-red);
+  background: var(--fis-red-tint);
+}
+.pricing-group h3 {
+  font-size: clamp(20px, 2.4vw, 24px);
+  font-weight: 600;
+  color: var(--fis-neutral-900);
+  margin-bottom: 6px;
+  letter-spacing: -0.005em;
+}
+.pricing-group p.intro {
+  font-size: 14.5px;
+  color: var(--fis-neutral-600);
+  line-height: 1.55;
+  max-width: 680px;
+}
+
+/* Polish on the existing pricing card */
+.pricing-card-container {
+  text-align: left;
+  border: 1px solid var(--fis-neutral-200);
+  max-width: 920px;
+}
+.pricing-card-container + .pricing-card-container { margin-top: 16px; }
+.pricing-subheading {
+  font-size: 18px !important;
+  padding: 18px 20px 8px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pricing-subheading .turnaround {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fis-neutral-500);
+  background: var(--fis-neutral-50);
+  border: 1px solid var(--fis-neutral-200);
+  padding: 4px 10px;
+  border-radius: var(--fis-radius-pill);
+  flex-shrink: 0;
+}
+.pricing-table thead th { font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+.pricing-card-container .pricing-foot {
+  font-size: 12.5px;
+  color: var(--fis-neutral-500);
+  padding: 10px 20px 14px;
+  line-height: 1.5;
+  border-top: 1px solid var(--fis-neutral-150);
+  background: var(--fis-neutral-50);
+}
+
+/* Group B — "Quote required" cards (no RM values shown) */
+.quote-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 920px;
+  margin: 0 auto;
+}
+.quote-card {
+  background: var(--fis-paper);
+  border: 1px dashed var(--fis-neutral-300);
+  border-radius: var(--fis-radius-lg);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.quote-card:hover {
+  border-color: var(--fis-red);
+  box-shadow: var(--fis-shadow-card);
+}
+.quote-card__pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fis-red);
+  background: var(--fis-red-tint);
+  padding: 3px 10px;
+  border-radius: var(--fis-radius-pill);
+}
+.quote-card h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fis-neutral-900);
+  margin: 4px 0 2px;
+}
+.quote-card p {
+  font-size: 14px;
+  color: var(--fis-neutral-600);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+.quote-card .quote-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fis-neutral-150);
+}
+.quote-card .quote-row .price {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fis-neutral-500);
+  font-style: italic;
+}
+.quote-card .quote-row a {
+  font-size: 13px;
+  color: var(--fis-red);
+  font-weight: 600;
+  text-decoration: none;
+}
+.quote-card .quote-row a:hover { color: var(--fis-red-hover); }
+
+/* Disclaimer below Group B */
+.quote-disclaimer {
+  background: var(--fis-paper);
+  border: 1px solid var(--fis-neutral-200);
+  border-radius: var(--fis-radius-md);
+  padding: 14px 18px;
+  margin: 24px auto 0;
+  max-width: 920px;
+  font-size: 13.5px;
+  color: var(--fis-neutral-700);
+  line-height: 1.55;
+}
+.quote-disclaimer strong { color: var(--fis-neutral-900); }
+
+/* ============================================================
+   PR 4 — TRACK REPAIR: STATUS BADGE + RESULT CARD
+   Wraps the existing IDs/markup. No script changes.
+   ============================================================ */
+
+/* Outer container holding the lookup form */
+.track-card {
+  max-width: 480px;
+  margin: -32px auto 16px;
+  background: var(--fis-paper);
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card-strong);
+  padding: 32px 28px;
+  position: relative;
+  z-index: 1;
+}
+.track-card .form-group label {
+  font-size: 11px;
+  color: var(--fis-neutral-500);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  display: block;
+}
+.track-card input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--fis-radius-md);
+  border: 1px solid var(--fis-neutral-300);
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--fis-paper);
+  color: var(--fis-neutral-900);
+  margin-bottom: 0;
+}
+.track-card input[type="text"]:focus {
+  outline: none;
+  border-color: var(--fis-red);
+  box-shadow: 0 0 0 3px rgba(237,28,36,0.12);
+}
+.track-card #checkBtn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.track-card .hint {
+  font-size: 13px;
+  color: var(--fis-neutral-500);
+  line-height: 1.5;
+  background: var(--fis-neutral-50);
+  border: 1px solid var(--fis-neutral-150);
+  border-radius: var(--fis-radius-md);
+  padding: 10px 12px;
+  margin-top: 14px;
+}
+
+/* Result card — wraps #result */
+.track-result-card {
+  max-width: 480px;
+  margin: 0 auto 40px;
+  background: var(--fis-paper);
+  border: 1px solid var(--fis-neutral-200);
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card);
+  overflow: hidden;
+}
+.track-result-card #result {
+  margin: 0 !important;
+  padding: 20px 24px;
+}
+.track-result-card #error:not(:empty) {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--fis-red-soft);
+  border-radius: var(--fis-radius-md);
+  color: var(--fis-red);
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+}
+.track-result-card #details {
+  display: grid !important;
+  gap: 12px;
+}
+.track-result-card #details .field {
+  background: var(--fis-neutral-50);
+  border-radius: var(--fis-radius-md);
+  padding: 10px 14px;
+  margin: 0;
+  grid-template-columns: 110px 1fr;
+  font-size: 14px;
+}
+.track-result-card #details .field strong {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fis-neutral-500);
+  font-weight: 700;
+}
+.track-result-card #details .field span {
+  color: var(--fis-neutral-900);
+  font-weight: 500;
+}
+
+/* Status badge — rendered around the status text */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: var(--fis-radius-pill);
+  background: var(--fis-neutral-100);
+  color: var(--fis-neutral-700);
+  border: 1px solid var(--fis-neutral-200);
+}
+.status-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  display: inline-block;
+}
+.status-badge.is-received   { background: #E8F0FE; color: #1A5FBF; border-color: #BBD2F5; }
+.status-badge.is-diagnosing { background: #FFF4DA; color: #8A5A00; border-color: #F0D58A; }
+.status-badge.is-in-repair  { background: var(--fis-red-tint); color: var(--fis-red-hover); border-color: rgba(237,28,36,0.3); }
+.status-badge.is-waiting    { background: #F4ECFB; color: #6A2F9B; border-color: #DCC3F0; }
+.status-badge.is-ready      { background: #E8F7EE; color: #1E7A3A; border-color: #B4DEC1; }
+.status-badge.is-completed  { background: #28A745; color: #fff; border-color: #28A745; }
+.status-badge.is-on-hold    { background: #F2F2F2; color: #555; border-color: #DDD; }
+.status-badge.is-cancelled  { background: #FCE8E8; color: #B11226; border-color: #F2C0C0; }
+
+/* The status row gets a slight emphasis */
+.track-result-card #details .field.status-field {
+  background: var(--fis-paper);
+  border: 1px solid var(--fis-neutral-200);
+}
+
+/* Helper note shown below the result card */
+.track-result-note {
+  max-width: 480px;
+  margin: 16px auto 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--fis-neutral-500);
+  line-height: 1.55;
+}
+.track-result-note a { color: var(--fis-red); text-decoration: none; font-weight: 600; }
+.track-result-note a:hover { color: var(--fis-red-hover); }
+
+@media (max-width: 640px) {
+  .track-card { margin: -16px 16px 16px; padding: 26px 22px; }
+  .track-result-card { margin: 0 16px 32px; }
+  .track-result-card #details .field {
+    grid-template-columns: 90px 1fr;
+    font-size: 13.5px;
+  }
+}
+
+/* ============================================================
+   PR 5 — WARRANTY & POLICIES (visual-only restyle)
+   Wraps the existing warranty.html content. No wording changes.
+   ============================================================ */
+
+.warranty-card {
+  background: var(--fis-paper);
+  max-width: 880px;
+  margin: -32px auto 60px;
+  padding: 44px 44px 36px;
+  border-radius: var(--fis-radius-lg);
+  box-shadow: var(--fis-shadow-card-strong);
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+.warranty-card h2 {
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 600;
+  color: var(--fis-neutral-900);
+  text-align: center;
+  margin-bottom: 28px;
+  letter-spacing: -0.005em;
+}
+
+/* Numbered section heading — pill prefix + brand red title */
+.warranty-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--fis-red);
+  margin: 36px 0 12px;
+  letter-spacing: -0.005em;
+  scroll-margin-top: 90px;
+}
+.warranty-card h3::before {
+  content: attr(data-num);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--fis-radius-pill);
+  background: var(--fis-red-tint);
+  color: var(--fis-red);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--fis-font-sans);
+}
+.warranty-card h3[data-num=""]::before,
+.warranty-card h3:not([data-num])::before {
+  content: none;
+}
+.warranty-card h3:first-of-type { margin-top: 8px; }
+
+/* Sub-headings under §2 ("No-Refund Policy", "Refund Exception") */
+.warranty-card h4.warranty-subhead {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fis-neutral-500);
+  font-weight: 700;
+  margin: 22px 0 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--fis-neutral-150);
+}
+
+.warranty-card p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fis-neutral-700);
+  margin-bottom: 10px;
+}
+
+/* Bulleted lists — replace inline rules */
+.warranty-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 18px;
+}
+.warranty-card ul li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fis-neutral-800);
+}
+.warranty-card ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  color: var(--fis-success);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.warranty-card ul li.warning {
+  background: var(--fis-warning-soft);
+  border-left: 3px solid var(--fis-warning);
+  border-radius: var(--fis-radius-md);
+  padding: 10px 14px 10px 38px;
+  margin-bottom: 10px;
+}
+.warranty-card ul li.warning::before {
+  content: "⚠️";
+  left: 12px;
+  top: 11px;
+  color: var(--fis-red);
+  font-size: 14px;
+}
+
+/* Refund Exception trailing note */
+.warranty-card .policy-foot {
+  font-size: 13.5px;
+  color: var(--fis-neutral-600);
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  background: var(--fis-neutral-50);
+  border-radius: var(--fis-radius-md);
+  line-height: 1.55;
+}
+
+/* Tables — lifted from the page's inline <style> using tokens */
+.warranty-card .warranty-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 22px;
+  font-size: 15px;
+  border: 1px solid var(--fis-neutral-200);
+  border-radius: var(--fis-radius-md);
+  overflow: hidden;
+}
+.warranty-card .warranty-table thead tr {
+  background: var(--fis-red);
+  color: #fff;
+}
+.warranty-card .warranty-table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.warranty-card .warranty-table th:not(:first-child) { text-align: center; }
+.warranty-card .warranty-table tbody tr:nth-child(odd) {
+  background: var(--fis-neutral-50);
+}
+.warranty-card .warranty-table tbody tr:hover {
+  background: var(--fis-red-tint);
+}
+.warranty-card .warranty-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--fis-neutral-150);
+  color: var(--fis-neutral-800);
+}
+.warranty-card .warranty-table td:not(:first-child) {
+  text-align: center;
+  font-weight: 600;
+  color: var(--fis-red);
+}
+.warranty-card .warranty-table.three-col td:nth-child(3) {
+  text-align: left;
+  font-weight: 400;
+  color: var(--fis-neutral-700);
+}
+.warranty-card .warranty-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* CTA at the bottom */
+.warranty-card .back-link-warranty {
+  text-align: center;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--fis-neutral-150);
+}
+
+@media (max-width: 768px) {
+  .warranty-card {
+    margin: -16px 16px 40px;
+    padding: 30px 22px 26px;
+  }
+  .warranty-card h3 {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .warranty-card ul li { padding-left: 26px; font-size: 14.5px; }
+  .warranty-card ul li.warning { padding: 10px 12px 10px 34px; }
+}
+
+@media (max-width: 640px) {
+  .warranty-card .warranty-table th,
+  .warranty-card .warranty-table td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .warranty-card .warranty-table.three-col th,
+  .warranty-card .warranty-table.three-col td {
+    font-size: 12px;
+    padding: 7px 8px;
   }
 }
