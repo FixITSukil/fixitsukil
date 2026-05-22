@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <!-- Favicon -->
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-  <link rel="icon"          href="/favicon.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon"              type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon"              type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="shortcut icon" href="assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="icon"          href="assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon"              type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon"              type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="manifest" href="assets/site.webmanifest">
   <meta name="theme-color" content="#ffffff">
 
   <meta charset="UTF-8" />
@@ -33,8 +33,8 @@
   <!-- HEADER & SIDE MENU -->
   <header class="sticky-header">
     <div class="header-container">
-      <div class="menu-button" id="menuButtonBlog">&#9776;</div>
-      <img src="EXTENDED-MAIN-WHITE.png" alt="Fix It Sukil Logo" class="header-logo" />
+      <div class="menu-button" id="menuButtonBlog" role="button" aria-label="Open navigation menu" tabindex="0">&#9776;</div>
+      <img src="assets/logos/logo-extended-main-white.png" alt="Fix It Sukil Logo" class="header-logo" />
     </div>
     <nav class="side-menu" id="sideMenuBlog">
       <div class="close-button" id="closeButtonBlog">&times;</div>
@@ -53,30 +53,38 @@
     </nav>
   </header>
 
-  <!-- BLOG REDIRECT -->
-  <section style="padding: 80px 20px; background: #fff; text-align: center;">
-    <h2>Fix It Sukil Blog</h2>
-    <p style="margin-top: 16px; font-size: 16px; color: #555; max-width: 600px; margin: 16px auto 0;">
-      Tips, guides, and the latest in laptop &amp; desktop repair — written by our technicians for Klang Valley customers.
-    </p>
-    <div style="margin-top: 32px;">
-      <a href="https://blog.fixitsukil.com" target="_blank" class="cta-button">
-        📝 Visit Our Blog
-      </a>
-    </div>
-    <p style="margin-top: 20px; font-size: 13px; color: #aaa;">
-      Opens at blog.fixitsukil.com
-    </p>
+  <!-- SUB-HERO -->
+  <section class="sub-hero fade-in">
+    <span class="eyebrow">Blog</span>
+    <h1>Fix It Sukil Blog</h1>
+    <p class="tagline">Tips, guides, and the latest in laptop &amp; desktop repair — written by our technicians for Klang Valley customers.</p>
   </section>
 
-  <!-- BACK TO HOME BUTTON -->
-  <div class="back-link" style="text-align: center; margin: 40px 0;">
-    <a href="index.html" class="cta-button">← Back to Home</a>
+  <div class="page-actions">
+    <a href="index.html" class="back-text">← Back to Home</a>
   </div>
+
+  <!-- BLOG REDIRECT CARD -->
+  <section class="blog-card fade-in">
+    <div class="glyph" aria-hidden="true">📝</div>
+    <h2>Read articles from our technicians</h2>
+    <p>Repair tips, buying guides, and hands-on troubleshooting walkthroughs — refreshed regularly on our dedicated blog.</p>
+    <div class="blog-cta">
+      <a href="https://blog.fixitsukil.com" target="_blank" rel="noopener" class="cta-button">
+        Visit Our Blog ↗
+      </a>
+    </div>
+    <p class="external-note">Opens at blog.fixitsukil.com</p>
+  </section>
 
   <!-- FOOTER -->
   <footer class="footer">
     <p>© 2026 Fix It Sukil. All rights reserved.</p>
+        <p class="contact-line">
+          <a href="https://wa.me/60125777436">+60 12-577 7436</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:admin@fixitsukil.com">admin@fixitsukil.com</a>
+        </p>
     <p style="margin-top:8px;font-size:13px;"><a href="privacy.html" style="color:#aaa;text-decoration:none;">Privacy Policy</a></p>
     <div class="visitor-counter">
       <span>👁 Visitors:</span>
@@ -119,5 +127,19 @@
       fadeElements.forEach(el => fadeObserver.observe(el));
     });
   </script>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/60125777436" class="fis-floating-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.73 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zM12.04 20.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.27 8.27 0 0 1-1.27-4.39c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c.01 4.54-3.69 8.25-8.21 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.66 4.22 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.21-.16-.46-.28z"/></svg>
+  </a>
+
+  <!-- Mobile sticky CTA -->
+  <div class="fis-mobile-sticky">
+    <a href="https://wa.me/60125777436" aria-label="Chat on WhatsApp">
+      <span>📲 Chat on WhatsApp</span>
+      <span>Reply &lt; 1 hr</span>
+    </a>
+  </div>
+
 </body>
 </html>

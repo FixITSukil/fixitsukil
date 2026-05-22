@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <!-- Favicon -->
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-  <link rel="icon"          href="/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="icon"          href="assets/icons/favicon.ico" type="image/x-icon">
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon"              type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon"              type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon"              type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon"              type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="manifest" href="assets/site.webmanifest">
   <meta name="theme-color" content="#ffffff">
 
   <meta charset="UTF-8" />
@@ -32,9 +32,9 @@
   <header class="sticky-header">
     <div class="header-container">
       <!-- Hamburger icon -->
-      <div class="menu-button" id="menuButtonPricing">&#9776;</div>
+      <div class="menu-button" id="menuButtonPricing" role="button" aria-label="Open navigation menu" tabindex="0">&#9776;</div>
       <!-- Logo centered -->
-      <img src="EXTENDED-MAIN-WHITE.png" alt="Fix It Sukil Logo" class="header-logo" />
+      <img src="assets/logos/logo-extended-main-white.png" alt="Fix It Sukil Logo" class="header-logo" />
     </div>
 
     <!-- Side-panel menu -->
@@ -58,204 +58,335 @@
   <!-- All content except footer -->
   <div class="main-content">
 
-    <!-- Back to Home button (placed near top) -->
-    <div style="padding: 20px; text-align: left;">
-      <a href="index.html" class="cta-button">← Back to Home</a>
+    <!-- SUB-HERO -->
+    <section class="sub-hero fade-in">
+      <span class="eyebrow">Services &amp; Pricing</span>
+      <h1>Transparent service charges, honest quotes</h1>
+      <p class="tagline">Confirmed rates for our most common repairs. For everything else, we quote after diagnosis — no surprises.</p>
+    </section>
+
+    <div class="page-actions">
+      <a href="index.html" class="back-text">← Back to Home</a>
     </div>
 
     <!-- ========== SERVICES & PRICING ========== -->
     <section class="pricing-section fade-in">
-      <h2>Services &amp; Pricing</h2>
-      <p style="text-align:center;font-size:0.82rem;color:#888;margin:-0.5rem 0 1.25rem;">Last updated: 22 March 2026</p>
+      <div class="pricing-wrap">
 
-      <!-- Disclaimer -->
-      <div style="background:#fff3cd;border-left:4px solid #e0a800;padding:0.85rem 1.2rem;border-radius:4px;margin-bottom:1.5rem;font-size:0.88rem;color:#7a5700;">
-        <strong style="display:block;margin-bottom:0.25rem;">⚠ Important Notice</strong>
-        All prices listed are <strong>service charges only</strong> and do <strong>not</strong> include the cost of parts or replacement components. Final costs will be quoted after diagnosis.
+        <p class="pricing-meta">Last updated: 22 March 2026</p>
+
+        <!-- Disclaimer -->
+        <div class="pricing-notice">
+          <strong>⚠ Important notice</strong>
+          All prices listed are <strong>service charges only</strong> and do <strong>not</strong> include the cost of parts or replacement components. Final costs will be quoted after diagnosis.
+        </div>
+
+        <!-- ============================================================
+             GROUP A — CONFIRMED PRICING
+             Values below are the existing live-site prices, unchanged.
+             ============================================================ -->
+        <header class="pricing-group pricing-group--confirmed fade-in">
+          <span class="pricing-group__label">✓ Confirmed pricing</span>
+          <h3>A. Confirmed pricing</h3>
+          <p class="intro">Fixed service charges for our most common repairs. Parts billed separately where applicable.</p>
+        </header>
+
+        <!-- Hinge Repair Card -->
+        <div class="pricing-card-container fade-in">
+          <div class="pricing-subheading">
+            <span>Laptop Hinge Repair</span>
+            <span class="turnaround">~1 working day</span>
+          </div>
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Device Type</th>
+                <th>Service Charge (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Normal Laptop (Round Charging Port)</td>
+                <td>210.00</td>
+              </tr>
+              <tr>
+                <td>Advanced / Business (Type-C Port)</td>
+                <td>210.00</td>
+              </tr>
+              <tr>
+                <td>Gaming Laptop (Discrete GPU)</td>
+                <td>250.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Cleaning Card -->
+        <div class="pricing-card-container fade-in">
+          <div class="pricing-subheading">
+            <span>Cleaning</span>
+            <span class="turnaround">Same / next day</span>
+          </div>
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Device Type</th>
+                <th>Service Charge (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Laptop Cleaning</td>
+                <td>100.00</td>
+              </tr>
+              <tr>
+                <td>Desktop Basic Cleaning</td>
+                <td>100.00</td>
+              </tr>
+              <tr>
+                <td>Desktop Deep Cleaning</td>
+                <td>150.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Motherboard Repair Card -->
+        <div class="pricing-card-container fade-in">
+          <div class="pricing-subheading">
+            <span>Motherboard Repair</span>
+            <span class="turnaround">3–5 working days</span>
+          </div>
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Device Type</th>
+                <th>Service Charge (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Normal Laptop</td>
+                <td>300.00</td>
+              </tr>
+              <tr>
+                <td>Advanced / Business Laptop</td>
+                <td>380.00</td>
+              </tr>
+              <tr>
+                <td>Gaming Laptop</td>
+                <td>450.00</td>
+              </tr>
+              <tr>
+                <td>Desktop</td>
+                <td>480.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Screen Replacement Card -->
+        <div class="pricing-card-container fade-in">
+          <div class="pricing-subheading">
+            <span>Screen Replacement</span>
+            <span class="turnaround">Same / next day*</span>
+          </div>
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Device Type</th>
+                <th>Service Charge (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Normal Laptop</td>
+                <td>100.00</td>
+              </tr>
+              <tr>
+                <td>Advanced / Business Laptop</td>
+                <td>100.00</td>
+              </tr>
+              <tr>
+                <td>Gaming Laptop</td>
+                <td>180.00</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pricing-foot">* Screen panel cost billed separately after diagnosis and part confirmation. Subject to panel availability.</div>
+        </div>
+
+        <!-- Battery Replacement Card -->
+        <div class="pricing-card-container fade-in">
+          <div class="pricing-subheading">
+            <span>Battery Replacement</span>
+            <span class="turnaround">Same / next day</span>
+          </div>
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Device Type</th>
+                <th>Service Charge (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>All Laptops (Flat Rate)</td>
+                <td>85.00</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pricing-foot">* Battery unit cost billed separately.</div>
+        </div>
+
+        <!-- Laptop Charging Port Repair Card -->
+        <div class="pricing-card-container fade-in">
+          <div class="pricing-subheading">
+            <span>Laptop Charging Port Repair</span>
+            <span class="turnaround">1–2 working days</span>
+          </div>
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Device Type</th>
+                <th>Service Charge (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>All Laptops (Flat Rate)</td>
+                <td>230.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Keyboard Replacement Card -->
+        <div class="pricing-card-container fade-in">
+          <div class="pricing-subheading">
+            <span>Keyboard Replacement</span>
+            <span class="turnaround">1–2 working days</span>
+          </div>
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th>Device Type</th>
+                <th>Service Charge (RM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Normal / Business Laptop</td>
+                <td>100.00</td>
+              </tr>
+              <tr>
+                <td>Gaming Laptop</td>
+                <td>120.00</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pricing-foot">* Keyboard unit cost billed separately.</div>
+        </div>
+
+        <!-- ============================================================
+             GROUP B — QUOTE-BASED SERVICES
+             No fixed RM values shown. Every card explicitly says
+             "Quote required" and routes to WhatsApp.
+             ============================================================ -->
+        <header class="pricing-group pricing-group--quote fade-in" style="margin-top:48px;">
+          <span class="pricing-group__label">Quote required</span>
+          <h3>B. Quote-based services</h3>
+          <p class="intro">For these services, final price depends on the device, the fault, and the parts needed. We diagnose first, then send you a quotation by WhatsApp — <strong>final price is confirmed before any work begins</strong>.</p>
+        </header>
+
+        <div class="quote-grid fade-in">
+          <article class="quote-card">
+            <span class="quote-card__pill">Quote required</span>
+            <h4>MacBook Repair</h4>
+            <p>Apple MacBook Air and Pro — hardware faults, liquid damage, logic-board diagnostics. We work on most models.</p>
+            <div class="quote-row">
+              <span class="price">Final price to be confirmed before work starts</span>
+              <a href="https://wa.me/60125777436" target="_blank" rel="noopener">📲 Request quote</a>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <span class="quote-card__pill">Quote required</span>
+            <h4>SSD &amp; RAM Upgrade</h4>
+            <p>Faster boot times and more multitasking headroom. We migrate your data for you. Price depends on the part you choose.</p>
+            <div class="quote-row">
+              <span class="price">Depends on parts selected</span>
+              <a href="https://wa.me/60125777436" target="_blank" rel="noopener">📲 Request quote</a>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <span class="quote-card__pill">Quote required</span>
+            <h4>Software &amp; Antivirus</h4>
+            <p>Windows reinstall, genuine software installs, antivirus subscriptions and renewals. Some renewals are passthrough cost.</p>
+            <div class="quote-row">
+              <span class="price">Depends on software / licence</span>
+              <a href="https://wa.me/60125777436" target="_blank" rel="noopener">📲 Request quote</a>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <span class="quote-card__pill">Quote required</span>
+            <h4>Printer &amp; Networking Setup</h4>
+            <p>Printer install &amp; troubleshooting, WiFi mesh setup, basic networking for homes and small offices.</p>
+            <div class="quote-row">
+              <span class="price">Depends on site &amp; scope</span>
+              <a href="https://wa.me/60125777436" target="_blank" rel="noopener">📲 Request quote</a>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <span class="quote-card__pill">Quote required</span>
+            <h4>SME IT Support</h4>
+            <p>Onsite and remote IT support for clinics, gyms, and small offices across Selangor and Kuala Lumpur. Ad-hoc or monthly arrangements.</p>
+            <div class="quote-row">
+              <span class="price">Custom plan</span>
+              <a href="https://wa.me/60125777436" target="_blank" rel="noopener">📲 Request quote</a>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <span class="quote-card__pill">Quote required</span>
+            <h4>Custom PC &amp; Gaming Builds</h4>
+            <p>Spec'd to your budget, assembled and tested. Final price tracks your chosen components.</p>
+            <div class="quote-row">
+              <span class="price">Depends on components</span>
+              <a href="https://wa.me/60125777436" target="_blank" rel="noopener">📲 Request quote</a>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <span class="quote-card__pill">Quote required</span>
+            <h4>Other Diagnostic Services</h4>
+            <p>Boot issues, BIOS recovery, data recovery, intermittent faults, and anything not listed above. Diagnostic-first.</p>
+            <div class="quote-row">
+              <span class="price">Depends on diagnosis</span>
+              <a href="https://wa.me/60125777436" target="_blank" rel="noopener">📲 Request quote</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="quote-disclaimer">
+          <strong>How quotes work:</strong> Drop off or send your device, we diagnose, then we send you a written quote on WhatsApp. <strong>Final price is confirmed before any work starts. If any diagnostic or inspection fee applies, it will be informed upfront.</strong>
+        </div>
+
       </div>
-
-      <!-- Hinge Repair Card -->
-      <div class="pricing-card-container fade-in">
-        <div class="pricing-subheading">Laptop Hinge Repair</div>
-        <table class="pricing-table">
-          <thead>
-            <tr>
-              <th>Device Type</th>
-              <th>Service Charge (RM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Normal Laptop (Round Charging Port)</td>
-              <td>210.00</td>
-            </tr>
-            <tr>
-              <td>Advanced / Business (Type-C Port)</td>
-              <td>210.00</td>
-            </tr>
-            <tr>
-              <td>Gaming Laptop (Discrete GPU)</td>
-              <td>250.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Cleaning Card -->
-      <div class="pricing-card-container fade-in">
-        <div class="pricing-subheading">Cleaning</div>
-        <table class="pricing-table">
-          <thead>
-            <tr>
-              <th>Device Type</th>
-              <th>Service Charge (RM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Laptop Cleaning</td>
-              <td>100.00</td>
-            </tr>
-            <tr>
-              <td>Desktop Basic Cleaning</td>
-              <td>100.00</td>
-            </tr>
-            <tr>
-              <td>Desktop Deep Cleaning</td>
-              <td>150.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Motherboard Repair Card -->
-      <div class="pricing-card-container fade-in">
-        <div class="pricing-subheading">Motherboard Repair</div>
-        <table class="pricing-table">
-          <thead>
-            <tr>
-              <th>Device Type</th>
-              <th>Service Charge (RM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Normal Laptop</td>
-              <td>300.00</td>
-            </tr>
-            <tr>
-              <td>Advanced / Business Laptop</td>
-              <td>380.00</td>
-            </tr>
-            <tr>
-              <td>Gaming Laptop</td>
-              <td>450.00</td>
-            </tr>
-            <tr>
-              <td>Desktop</td>
-              <td>480.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Screen Replacement Card -->
-      <div class="pricing-card-container fade-in">
-        <div class="pricing-subheading">Screen Replacement</div>
-        <table class="pricing-table">
-          <thead>
-            <tr>
-              <th>Device Type</th>
-              <th>Service Charge (RM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Normal Laptop</td>
-              <td>100.00</td>
-            </tr>
-            <tr>
-              <td>Advanced / Business Laptop</td>
-              <td>100.00</td>
-            </tr>
-            <tr>
-              <td>Gaming Laptop</td>
-              <td>180.00</td>
-            </tr>
-          </tbody>
-        </table>
-        <p style="font-size:0.82rem;color:#888;margin:0.4rem 0 0;padding-left:0.25rem;">* Screen panel cost billed separately after diagnosis and part confirmation.</p>
-      </div>
-
-      <!-- Battery Replacement Card -->
-      <div class="pricing-card-container fade-in">
-        <div class="pricing-subheading">Battery Replacement</div>
-        <table class="pricing-table">
-          <thead>
-            <tr>
-              <th>Device Type</th>
-              <th>Service Charge (RM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>All Laptops (Flat Rate)</td>
-              <td>85.00</td>
-            </tr>
-          </tbody>
-        </table>
-        <p style="font-size:0.82rem;color:#888;margin:0.4rem 0 0;padding-left:0.25rem;">* Battery unit cost billed separately.</p>
-      </div>
-
-      <!-- Laptop Charging Port Repair Card -->
-      <div class="pricing-card-container fade-in">
-        <div class="pricing-subheading">Laptop Charging Port Repair</div>
-        <table class="pricing-table">
-          <thead>
-            <tr>
-              <th>Device Type</th>
-              <th>Service Charge (RM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>All Laptops (Flat Rate)</td>
-              <td>230.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Keyboard Replacement Card -->
-      <div class="pricing-card-container fade-in">
-        <div class="pricing-subheading">Keyboard Replacement</div>
-        <table class="pricing-table">
-          <thead>
-            <tr>
-              <th>Device Type</th>
-              <th>Service Charge (RM)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Normal / Business Laptop</td>
-              <td>100.00</td>
-            </tr>
-            <tr>
-              <td>Gaming Laptop</td>
-              <td>120.00</td>
-            </tr>
-          </tbody>
-        </table>
-        <p style="font-size:0.82rem;color:#888;margin:0.4rem 0 0;padding-left:0.25rem;">* Keyboard unit cost billed separately.</p>
-      </div>
-
     </section>
   </div> <!-- /.main-content -->
 
   <!-- ========== FOOTER (all pages) ========== -->
   <footer class="footer">
     <p>© 2026 Fix It Sukil. All rights reserved.</p>
+        <p class="contact-line">
+          <a href="https://wa.me/60125777436">+60 12-577 7436</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:admin@fixitsukil.com">admin@fixitsukil.com</a>
+        </p>
     <p style="margin-top:8px;font-size:13px;"><a href="privacy.html" style="color:#aaa;text-decoration:none;">Privacy Policy</a></p>
     <div class="visitor-counter">
       <span>👁 Visitors:</span>
@@ -290,6 +421,20 @@
       fadeElements.forEach(el => fadeObserver.observe(el));
     });
   </script>
+
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/60125777436" class="fis-floating-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.73 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zM12.04 20.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.27 8.27 0 0 1-1.27-4.39c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c.01 4.54-3.69 8.25-8.21 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.66 4.22 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.21-.16-.46-.28z"/></svg>
+  </a>
+
+  <!-- Mobile sticky CTA -->
+  <div class="fis-mobile-sticky">
+    <a href="https://wa.me/60125777436" aria-label="Chat on WhatsApp">
+      <span>📲 Chat on WhatsApp</span>
+      <span>Reply &lt; 1 hr</span>
+    </a>
+  </div>
 
 </body>
 </html>
