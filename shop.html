@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="shortcut icon" href="assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="icon"          href="assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <meta name="theme-color" content="#000000">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fix It Sukil | Shop — PC Parts, Accessories &amp; Software</title>
+  <meta name="description" content="Shop RAM upgrades, SSDs, laptop accessories, antivirus software, cleaning kits and more. Order online from Fix It Sukil and get it delivered across Klang Valley."/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-49P1SQX0LM"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-49P1SQX0LM');</script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════════════ -->
+<header class="sticky-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="menu-button" id="menuButton" role="button" aria-label="Open menu" tabindex="0">&#9776;</div>
+      <nav class="desktop-nav">
+        <a href="pricing.html">Services</a>
+        <a href="shop.html"    class="nav-shop">🛒 Shop</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <a href="index.html" class="header-logo-link">
+      <img src="assets/logos/logo-extended-main-white.png" alt="Fix It Sukil" class="header-logo"/>
+    </a>
+    <div class="header-right">
+      <button class="cart-btn" id="cartOpenBtn" aria-label="Open cart">
+        🛒
+        <span class="cart-badge hidden" id="cartBadge">0</span>
+      </button>
+      <a href="https://wa.me/60125777436" class="header-wa-btn" target="_blank" rel="noopener">📲 WhatsApp</a>
+    </div>
+  </div>
+  <nav class="side-menu" id="sideMenu">
+    <div class="close-button" id="closeButton">&times;</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pricing.html">Services &amp; Pricing</a></li>
+      <li><a href="shop.html">🛒 Shop</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="https://blog.fixitsukil.com" target="_blank">Blog</a></li>
+      <li><a href="track.html">Track Repair</a></li>
+      <li><a href="warranty.html">Warranty &amp; Policies</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+    </ul>
+  </nav>
+  <div class="side-menu-scrim" id="sideMenuScrim"></div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════
+     SHOP HERO
+═══════════════════════════════════════════════════════ -->
+<section class="shop-hero">
+  <div class="section-eyebrow">Fix It Sukil Store</div>
+  <h1 class="section-title">PC Parts, Accessories &amp; Software</h1>
+  <p class="section-sub">Quality accessories, upgrades, antivirus, and tools — delivered across Klang Valley.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     SHOP
+═══════════════════════════════════════════════════════ -->
+<section class="shop-section">
+  <div class="shop-inner">
+
+    <!-- Category tabs -->
+    <div class="cat-tabs" id="catTabs" role="tablist">
+      <button class="cat-tab active" data-cat="all"         role="tab">🏪 All Products</button>
+      <button class="cat-tab"        data-cat="accessories" role="tab">🎒 Accessories</button>
+      <button class="cat-tab"        data-cat="upgrades"    role="tab">⚡ RAM &amp; Storage</button>
+      <button class="cat-tab"        data-cat="power"       role="tab">🔋 Power &amp; Charging</button>
+      <button class="cat-tab"        data-cat="software"    role="tab">🛡️ Software</button>
+      <button class="cat-tab"        data-cat="cleaning"    role="tab">🧹 Cleaning &amp; Tools</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="shop-toolbar">
+      <span class="shop-result-count" id="resultCount">Showing all products</span>
+      <div class="shop-search">
+        <input type="search" id="shopSearch" placeholder="Search products…" autocomplete="off"/>
+      </div>
+    </div>
+
+    <!-- Product grid -->
+    <div class="product-grid" id="productGrid"></div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     CART SIDEBAR
+═══════════════════════════════════════════════════════ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h2>Your Cart 🛒</h2>
+    <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty.<br>Add some items to get started!</p>
+      <a href="#" class="cta-button" onclick="closeCart();return false;">Continue Shopping</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal-row">
+      <span>Subtotal</span>
+      <strong id="cartTotal">RM 0.00</strong>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout →</button>
+    <span class="cart-wa-note">
+      Or order via <a href="#" id="cartWaLink" target="_blank" rel="noopener">WhatsApp →</a>
+    </span>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════════════
+     CHECKOUT MODAL
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="checkoutTitle">Checkout</h2>
+      <button class="cart-close-btn" id="modalCloseBtn" aria-label="Close checkout">&times;</button>
+    </div>
+    <div class="modal-body">
+      <!-- Order summary -->
+      <div class="order-summary-box">
+        <h3>Order Summary</h3>
+        <div id="modalSummaryLines"></div>
+        <hr class="summary-divider"/>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="modalTotal">RM 0.00</span>
+        </div>
+      </div>
+      <!-- Delivery info -->
+      <form id="checkoutForm" novalidate>
+        <div class="mfg-row">
+          <div class="mfg">
+            <label for="co-name">Full Name *</label>
+            <input type="text" id="co-name" name="name" placeholder="Ahmad bin Ali" required/>
+          </div>
+          <div class="mfg">
+            <label for="co-phone">Phone Number *</label>
+            <input type="tel" id="co-phone" name="phone" placeholder="0123456789" required/>
+          </div>
+        </div>
+        <div class="mfg">
+          <label for="co-email">Email Address *</label>
+          <input type="email" id="co-email" name="email" placeholder="you@example.com" required/>
+        </div>
+        <div class="mfg">
+          <label for="co-address">Delivery Address *</label>
+          <textarea id="co-address" name="address" placeholder="Full address including postcode and state…" required></textarea>
+        </div>
+        <div class="mfg">
+          <label for="co-notes">Notes (optional)</label>
+          <input type="text" id="co-notes" name="notes" placeholder="Special instructions, preferred delivery time…"/>
+        </div>
+        <!-- Honeypot -->
+        <input type="text" name="_hp" style="display:none!important;" tabindex="-1" autocomplete="off"/>
+        <button type="submit" class="modal-submit-btn" id="placeOrderBtn">Place Order</button>
+      </form>
+      <p id="checkout-response"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Floating WA -->
+<a href="https://wa.me/60125777436" class="fis-floating-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.73 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zM12.04 20.15h-.01a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.27 8.27 0 0 1-1.27-4.39c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c.01 4.54-3.69 8.25-8.21 8.25zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.74 2.66 4.22 3.74.59.25 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.21-.16-.46-.28z"/></svg>
+</a>
+
+<div class="fis-mobile-sticky">
+  <a href="https://wa.me/60125777436" target="_blank" rel="noopener">
+    <span>📲 Chat on WhatsApp</span>
+    <span>Reply &lt; 1 hr</span>
+  </a>
+</div>
+
+<script src="shop.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn  = document.getElementById('menuButton');
+  const sideMenu = document.getElementById('sideMenu');
+  const closeBtn = document.getElementById('closeButton');
+  const scrim    = document.getElementById('sideMenuScrim');
+  function openMenu()  { sideMenu.classList.add('active'); scrim.classList.add('active'); }
+  function closeMenu() { sideMenu.classList.remove('active'); scrim.classList.remove('active'); }
+  menuBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  scrim.addEventListener('click', closeMenu);
+});
+</script>
+</body>
+</html>
