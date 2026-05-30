@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["-y", "serve", "-l", "3333", "--no-clipboard", "."],
       "port": 3333
+    },
+    {
+      "name": "nextapp",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "../fixitsukil-v2", "run", "dev", "--", "-p", "3344"],
+      "port": 3344
     }
   ]
 }
