@@ -1,2 +1,4 @@
 # Claude Code — local settings may contain tokens
 .claude/settings.local.json
+# Locally-installed Claude Code skills (not project source)
+.claude/skills/
